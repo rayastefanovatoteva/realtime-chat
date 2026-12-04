@@ -1,0 +1,13 @@
+# Everything needed to build and test the project, with conda:
+#   conda env create -f environment.yml
+#   conda activate realtime-chat
+name: realtime-chat
+channels:
+  - conda-forge
+dependencies:
+  - c-compiler     # gcc on Linux, clang on macOS
+  - cxx-compiler   # for the GoogleTest tests (C++)
+  - cmake >=3.16
+  - make
+  - gtest          # GoogleTest
+  - cppcheck       # static analysis (optional)

@@ -1,0 +1,22 @@
+# Build folders
+build/
+build-*/
+cmake-build-*/
+
+# Compiled files
+*.o
+*.a
+server
+client
+adduser
+
+# Files the program creates while running (they hold user data)
+users.txt
+chat_history.txt
+received_*
+test_login_users.txt
+
+# Editors and macOS
+.vscode/
+.idea/
+.DS_Store
