@@ -305,6 +305,14 @@ int main(int argc, char *argv[])
         }
 
         int *arg = malloc(sizeof(int)); // each thread gets its own copy
+        if (arg == NULL) {
+            printf("Error: out of memory\n");
+            pthread_mutex_lock(&mutex);
+            clients[place].fd = -1;
+            pthread_mutex_unlock(&mutex);
+            close(client_fd);
+            continue;
+        }
         *arg = place;
         pthread_create(&thread, NULL, client_thread, arg);
         pthread_detach(thread); // we don't join these threads, they clean up by themselves

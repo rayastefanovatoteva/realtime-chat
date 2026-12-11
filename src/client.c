@@ -23,7 +23,7 @@ void* receive_messages(void* arg)
     char buffer[MAX_LINE];
     char from[MAX_NICK + 1];
     char name[51];
-    char file_name[100];
+    char file_name[100] = "";
     FILE *file = NULL; // the file we are receiving
 
     while (recv_line(client_fd, buffer, sizeof(buffer)) > 0) {
